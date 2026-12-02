@@ -6,32 +6,68 @@ engine = create_engine("mysql+pymysql://root:mm214161@localhost:3306/Atividades_
 
 app.secret_key = 'a2343'
 
+def UsuarioRegistrado():
+    with engine.begin() as conexao:
+        usuario=conexao.execute(text(
+            """
+            select usu_email from tb_usuario where usu_email=:email
+            """
+        ),{
+            'email':session.get('email')
+        })
+        email_usado=conexao.execute(text(
+            """
+            select usu_email from tb_usuario where usu_senha=:senha
+            """
+        ),{
+            'senha':session.get('senha')
+        })
+        email=usuario.fetchone()
+        listEmailUsado=email_usado.fetchall()
+        if email==None:
+            return False
+        elif email!=None:
+            for i in range(len(listEmailUsado)):
+                if email == listEmailUsado[i]:
+                    return True
+
+            return "SenhaInvalida"
+    return True
+
+
 @app.route('/')
-def home():
+def Home():
     return render_template('index.html')
 
+
 @app.route("/cadastro", methods=["POST","GET"])
-def teste():
+def RegistrarUsuario():
     if request.method=="POST":
         session['email']=request.form['form_email']
         session['senha']=request.form['form_senha']
-
-        try:
+        valores_registrados = UsuarioRegistrado()
+        print(valores_registrados,flush=True)
+        if valores_registrados==False:
             with engine.begin() as conexao:
-                   conexao.execute(text(
+                conexao.execute(text(
                     """INSERT INTO tb_usuario VALUES(:email,:senha)"""
                     ),{
                     'email': session.get('email'),
                     'senha': session.get('senha')  
+        
                     })
-        except:
-            return redirect(url_for('informar_dados'))
-    return render_template('cadastro.html')     
+        elif valores_registrados=="SenhaInvalida":
+            print("Email em uso")
+            return render_template('cadastrar.html')
+        else:
+            return redirect(url_for('InformarNotas'))
+                
+    return render_template('cadastrar.html')     
     
     
 
-@app.route("/dados",methods=["POST","GET"])
-def informar_dados():
+@app.route("/notas_diarias",methods=["POST","GET"])
+def InformarNotas():
     if request.method=="POST":
         dados_nota=request.form['form_notas']
         with engine.begin() as conexao:
@@ -44,20 +80,23 @@ def informar_dados():
                 'nota': dados_nota,
                 'email': session.get('email')
             })
-            return redirect(url_for('mostrar_dados'))
+            return redirect(url_for('ImprimirNotas'))
     else:
-        return render_template('dados.html')
+        return render_template('registro_notas.html')
 
-@app.route("/listagem_dados", methods=["GET","POST"])
-def mostrar_dados():
+@app.route("/impressao_notas", methods=["GET","POST"])
+def ImprimirNotas():
     with engine.begin() as conexao:
         resultado=conexao.execute(text(
             """SELECT nt_nota FROM tb_notas where usu_email = :email """
         ),{
             'email': session.get('email')
         })
-        dados= resultado.fetchall()
-        return f"<p>{dados}</p>"
+        dados=resultado.scalars().all()
+        impressao=""
+        for i in range(len(dados)):
+            impressao+=f"<p> {dados[i]}</p>"
+        return impressao
 
     
     return render_template('listar.html')

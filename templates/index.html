@@ -4,19 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <style>
-        div{
-            width: 100px;
-            height: 100px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
     <header>
-        <a href="{{ url_for('RegistrarUsuario') }}"><div>Entrar<div></a>
+        <div id="login"><a href="{{ url_for('RegistrarUsuario') }}">Entrar</a></div> 
     </header>
     <main>
-
+        <h1>Descrição do projeto</h1>
+        <section id="sobre">
+            <p>O meu primeiro ano do ensino médio na Etec Ilza Nascimento Pintus foi uma completa desorganização: uma atividade atrás da outra. Não dava tempo de organizar adequadamente os trabalhos e atividades que erram postas para nós. Além disso, não podíamos esperar que os representantes fizessem a organização do que era precisa entregar aquele mês e, mesmo que o Teams seja uma boa plataforma para postagem das tarefas, os professores não postavam todas as tarefas que precisavam ser realizadas. Portanto, o projeto NIT (Notes, Ideas & Tasks) propõe tornar a escrita dos seus afazeres, atividades, trabalhos e notas algo mais rápido e organizado. Contudo, o projeto, por agora, está no começo, mas, do jeito que está sendo estruturado, tem um grande potencial para se tornar melhor.</p>
+            <ul>
+                <h2>Próximos passos</h2>
+                <li>[] Adicionar cores para cada cartão e tarefa</li>
+                <li>[] Arrumar o sistema de login </li>
+                <li>[] Melhorar a seleção de tarefas e o que são</li>
+                <li>[] Arrumar o design do site</li>
+            </ul>
+        </section>
     </main>
     
 </body>

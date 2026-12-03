@@ -30,7 +30,8 @@ def UsuarioRegistrado():
             for i in range(len(listEmailUsado)):
                 if email == listEmailUsado[i]:
                     return True
-
+                else: 
+                    return True
             return "SenhaInvalida"
     return True
 
@@ -95,8 +96,8 @@ def ImprimirNotas():
         dados=resultado.scalars().all()
         impressao=list()
         for i in range(len(dados)):
-            impressao.append(f"<p> {dados[i]}</p>")
-        return render_template('imprimir_notas.html',impressao)
+            impressao.append(dados[i])
+        return render_template('imprimir_notas.html',notas=impressao)
 
     
     return render_template('listar.html')

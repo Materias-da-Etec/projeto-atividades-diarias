@@ -3,7 +3,7 @@ USE Atividades_diarias;
 
 CREATE TABLE tb_usuario(
     usu_email varchar(40) primary key NOT null UNIQUE,
-    usu_senha varchar(30) not null UNIQUE
+    usu_senha varchar(30) not null 
 
 
 );

@@ -8,6 +8,10 @@ main{
     align-items: center;
     height: 100vh;
 }
+main>ul{
+    column-count: 3;
+    width: 500px;
+}
 header{
     display: flex;
     

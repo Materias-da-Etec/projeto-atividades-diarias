@@ -17,18 +17,9 @@
     </header>
     <main>
         <ul>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
+            {% for nota in notas %}
+                <li>{{ nota }}</li>
+            {% endfor %}
         </ul>
     </main>
 </body>

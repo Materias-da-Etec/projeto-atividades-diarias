@@ -9,7 +9,12 @@
 </head>
 <body>
     <header>
-        <div id="login"><a href="{{ url_for('RegistrarUsuario') }}">Entrar</a></div> 
+        <ul>
+           <li><a href="{{url_for('Inicio')}}">Inicio</a></li>
+            <li><a href="{{url_for('InformarNotas')}}">Notas</a></li>
+            <li><a href="{{ url_for('RegistrarUsuario') }}">Entrar</a></li>
+            <li><a href="{{ url_for('ImprimirNotas') }}">Impressao</a></li>
+        </ul>
     </header>
     <main>
         <h1>Descrição do projeto</h1>

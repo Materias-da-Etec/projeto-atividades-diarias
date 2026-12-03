@@ -4,13 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="../static/registro_notas.css">
 </head>
 <body>
-    <form action="" method="post">
-        <input type="text" name="form_notas" id="">
+    <header>
+        <ul>
+           <li><a href="{{url_for('Inicio')}}">Inicio</a></li>
+            <li><a href="{{url_for('InformarNotas')}}">Notas</a></li>
+            <li><a href="{{ url_for('RegistrarUsuario') }}">Entrar</a></li>
+            <li><a href="{{ url_for('ImprimirNotas') }}">Impressao</a></li>
+        </ul>
+    </header>
+    <main>
+        <form action="" method="post">
+            <label for="form_notas">Notas:</label>
+            <input type="text" name="form_notas" id="">
 
-        <input type="submit" value="validar">
+            <input type="submit" value="validar" id="button">
         
-    </form>
+        </form>
+    </main>
+    
 </body>
 </html>

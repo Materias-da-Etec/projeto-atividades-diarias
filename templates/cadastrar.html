@@ -4,13 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="../static/cadastrar.css">
 </head>
 <body>
-    <form action="" method="post">
-        <input type="email" name="form_email" id="">
-        <input type="password" name="form_senha" id="">
-        <input type="submit" value="validar">
+    <header>
+        <ul>
+           <li><a href="{{url_for('Inicio')}}">Inicio</a></li>
+            <li><a href="{{url_for('InformarNotas')}}">Notas</a></li>
+            <li><a href="{{ url_for('RegistrarUsuario') }}">Entrar</a></li>
+            <li><a href="{{ url_for('ImprimirNotas') }}">Impressao</a></li>
+        </ul>
+    </header>
+    <main>
+        <form action="" method="post">
+            <label for="form_email">Email:</label>
+            <input type="email" name="form_email" >
+            <label for="form_senha">Senha:</label>
+            <input type="password" name="form_senha" >
+            <input type="submit" value="validar" id="button">
         
-    </form>
+        </form>
+
+    </main>
+    
 </body>
 </html>

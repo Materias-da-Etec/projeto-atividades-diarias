@@ -1,0 +1,56 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+#button{
+    width: 100px;
+    height: 30px;
+    margin: auto;
+    justify-self: center;
+    border: 0px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.266);
+}
+header{
+    display: flex;
+    
+    align-items: end;
+    padding: 10px;
+    
+    height: 100px;
+    background-color: black;
+}
+header>ul{
+    list-style: none;
+    display: flex;
+    justify-self: start;
+    color: white;
+}
+header>ul>li{
+    margin: 0px 15px 0px 15px;
+}
+header>ul>li>a{
+    text-decoration: none;
+    color: white;
+}
+header>ul>li>a:hover{
+    text-decoration: underline;
+}
+form{
+    
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 500px;
+}
+form>input{
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid black;
+    margin: 10px 5px 10px 5px;
+}

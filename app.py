@@ -36,7 +36,7 @@ def UsuarioRegistrado():
 
 
 @app.route('/')
-def Home():
+def Inicio():
     return render_template('index.html')
 
 
@@ -93,10 +93,10 @@ def ImprimirNotas():
             'email': session.get('email')
         })
         dados=resultado.scalars().all()
-        impressao=""
+        impressao=list()
         for i in range(len(dados)):
-            impressao+=f"<p> {dados[i]}</p>"
-        return impressao
+            impressao.append(f"<p> {dados[i]}</p>")
+        return render_template('imprimir_notas.html',impressao)
 
     
     return render_template('listar.html')

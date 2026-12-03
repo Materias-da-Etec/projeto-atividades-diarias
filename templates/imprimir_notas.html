@@ -4,11 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="../static/imprimir_notas.css">
 </head>
 <body>
-    <form action="" method="post">
-        <button type="submit" value="mostrar">mostrar</button>
-    </form>
-    <h1>teste</h1>
+    <header>
+        <ul>
+           <li><a href="{{url_for('Inicio')}}">Inicio</a></li>
+            <li><a href="{{url_for('InformarNotas')}}">Notas</a></li>
+            <li><a href="{{ url_for('RegistrarUsuario') }}">Entrar</a></li>
+            <li><a href="{{ url_for('ImprimirNotas') }}">Impressao</a></li>
+        </ul>
+    </header>
+    <main>
+        <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+    </main>
 </body>
 </html>
